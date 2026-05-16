@@ -1,0 +1,103 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.loading {
+  color: white;
+  font-size: 1.5rem;
+  text-align: center;
+  margin-top: 50vh;
+}
+
+.cv-container {
+  padding: 40px 20px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.cv-card {
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+  width: 100%;
+  max-width: 700px;
+  overflow: hidden;
+}
+
+.cv-header {
+  background: linear-gradient(135deg, #0f3460, #e94560);
+  padding: 40px;
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.cv-foto {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  border: 4px solid white;
+  object-fit: cover;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+.cv-info h1 {
+  color: white;
+  font-size: 2rem;
+  font-weight: 700;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+.cv-ciudad {
+  color: rgba(255,255,255,0.85);
+  font-size: 1.1rem;
+  margin-top: 8px;
+}
+
+.cv-section {
+  padding: 35px 40px;
+}
+
+.cv-section h2 {
+  color: #0f3460;
+  font-size: 1.4rem;
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 3px solid #e94560;
+}
+
+.formacion-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.formacion-item {
+  background: #f8f9ff;
+  border-left: 4px solid #e94560;
+  padding: 15px 20px;
+  border-radius: 0 10px 10px 0;
+}
+
+.formacion-item h3 {
+  color: #0f3460;
+  font-size: 1.1rem;
+  margin-bottom: 5px;
+}
+
+.formacion-item p {
+  color: #666;
+  font-size: 0.95rem;
+}
