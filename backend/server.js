@@ -4,6 +4,7 @@ const cors = require('cors');
 
 const app = express();
 app.use(cors());
+app.use(express.json());
 
 function connectWithRetry() {
   const db = mysql.createConnection({
@@ -24,9 +25,10 @@ function connectWithRetry() {
     app.get('/cv', (req, res) => {
       const query = `
         SELECT p.nombre, p.apellido, p.ciudad, p.foto,
-               f.titulo, f.institucion, f.anio
+               f.id, f.titulo, f.institucion, f.anio, f.categoria
         FROM persona p
         LEFT JOIN formacion f ON p.id = f.persona_id
+        ORDER BY f.categoria, f.anio DESC
       `;
       db.query(query, (err, results) => {
         if (err) return res.status(500).json({ error: err.message });
@@ -36,12 +38,31 @@ function connectWithRetry() {
           ciudad: results[0].ciudad,
           foto: results[0].foto,
           formacion: results.map(r => ({
+            id: r.id,
             titulo: r.titulo,
             institucion: r.institucion,
-            anio: r.anio
+            anio: r.anio,
+            categoria: r.categoria
           }))
         };
         res.json(persona);
+      });
+    });
+
+    app.post('/cv/formacion', (req, res) => {
+      const { titulo, institucion, anio, categoria } = req.body;
+      const query = 'INSERT INTO formacion (titulo, institucion, anio, categoria, persona_id) VALUES (?, ?, ?, ?, 1)';
+      db.query(query, [titulo, institucion, anio, categoria], (err, result) => {
+        if (err) return res.status(500).json({ error: err.message });
+        res.json({ id: result.insertId, titulo, institucion, anio, categoria });
+      });
+    });
+
+    app.delete('/cv/formacion/:id', (req, res) => {
+      const { id } = req.params;
+      db.query('DELETE FROM formacion WHERE id = ?', [id], (err) => {
+        if (err) return res.status(500).json({ error: err.message });
+        res.json({ message: 'Eliminado correctamente' });
       });
     });
   });
